@@ -1,0 +1,64 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "salarydataapi"
+dynamic = ["version"]
+description = "Official Python client for the Salary Data API: median, mean and hourly pay by occupation, area, age, sex and schooling, in more than 60 countries."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [{ name = "Salary Data API" }]
+keywords = [
+    "salary", "salary data", "salary api", "wages", "wage data", "pay", "median salary", "average salary",
+    "hourly pay", "earnings", "compensation", "salary benchmark", "gender pay gap", "minimum wage", "occupations",
+    "labour statistics", "cost of living", "api client", "sdk", "asyncio",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Framework :: AsyncIO",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+dependencies = ["httpx>=0.26,<1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "pytest-asyncio>=0.21", "mypy>=1.8"]
+
+[project.urls]
+Homepage = "https://salarydataapi.com"
+Documentation = "https://salarydataapi.com/documentation"
+Source = "https://github.com/SalaryDataAPI/python-sdk"
+Issues = "https://github.com/SalaryDataAPI/python-sdk/issues"
+Changelog = "https://github.com/SalaryDataAPI/python-sdk/blob/main/CHANGELOG.md"
+Support = "https://salarydataapi.com/support"
+
+[tool.hatch.version]
+path = "src/salarydataapi/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/salarydataapi"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/salarydataapi", "tests", "examples", "README.md", "LICENSE", "CHANGELOG.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.mypy]
+strict = true
+files = ["src/salarydataapi"]
