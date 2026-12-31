@@ -46,7 +46,7 @@ That prints the usual pay of 20 countries, and runs on the free key. `name` says
 ## Install
 
 ```bash
-pip install git+https://github.com/SalaryDataAPI/python-sdk
+pip install salarydataapi
 ```
 
 Python 3.9 or newer. The only dependency is [httpx](https://www.python-httpx.org).
